@@ -81,6 +81,19 @@ class SkillUpdateTests(unittest.TestCase):
                 archive.writestr(name, data)
         self.github = FakeGitHub(result.getvalue())
 
+    def test_kb_package_cannot_omit_both_file_and_manifest_entry(self):
+        def omit(files):
+            name = "scripts/knowledge_base.py"
+            files.pop(f"zotero-reading/{name}")
+            key = "zotero-reading/package-manifest.json"
+            manifest = json.loads(files[key])
+            manifest["files"].pop(name)
+            files[key] = json.dumps(manifest).encode()
+
+        self.revise_zip(omit)
+        with self.assertRaisesRegex(updates.UpdateError, "清单不完整"):
+            self.apply()
+
     def test_check_is_read_only_and_uses_explicit_repository_for_old_package(self):
         before = updates.snapshot(self.target)
         result = updates.check(self.target, REPOSITORY, self.github)[0]

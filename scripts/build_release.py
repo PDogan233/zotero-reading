@@ -10,6 +10,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = re.search(r'^version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M)[1]
 UPDATE_REPOSITORY = "PDogan233/zotero-reading"
+SKILL_SCRIPTS = ("zotero_notes.py", "reading_sessions.py", "bootstrap.py", "paper_materials.py",
+                 "skill_updates.py", "knowledge_base.py")
 
 
 def build(output, repository=UPDATE_REPOSITORY):
@@ -21,7 +23,7 @@ def build(output, repository=UPDATE_REPOSITORY):
     skill = output / f"zotero-reading-{VERSION}-skill.zip"
     files = [ROOT / name for name in (".gitignore", "pyproject.toml", "LICENSE", "zotero-report.ps1",
                                       "docs/PUBLIC_README.md", "docs/MIGRATION.md", "docs/RELEASING.md", "prompts/reading-workflow.md")]
-    files += [ROOT / "scripts" / name for name in ("zotero_notes.py", "reading_sessions.py", "bootstrap.py", "paper_materials.py", "skill_updates.py", "build_release.py")]
+    files += [ROOT / "scripts" / name for name in (*SKILL_SCRIPTS, "build_release.py")]
     files += sorted((ROOT / "tests").glob("test_*.py"))
     skill_root = ROOT / "skills/zotero-reading"
     files += [skill_root / "SKILL.md", skill_root / "agents/openai.yaml"]
@@ -47,7 +49,7 @@ def build(output, repository=UPDATE_REPOSITORY):
         payload[name] = (skill_root / name).read_bytes()
     for path in (skill_root / "references").glob("*.md"):
         payload["references/" + path.name] = path.read_bytes()
-    for name in ("zotero_notes.py", "reading_sessions.py", "bootstrap.py", "paper_materials.py", "skill_updates.py"):
+    for name in SKILL_SCRIPTS:
         payload["scripts/" + name] = (ROOT / "scripts" / name).read_bytes()
     manifest = {"name": "zotero-reading", "version": VERSION, "update_repository": repository,
                 "files": {name: hashlib.sha256(data).hexdigest() for name, data in sorted(payload.items())}}

@@ -27,6 +27,7 @@ MAX_EXPANDED = 50 * 1024 * 1024
 REQUIRED = {"SKILL.md", "INSTALL.md", "run.ps1", "install.ps1", "scripts/bootstrap.py",
             "scripts/zotero_notes.py", "scripts/reading_sessions.py", "scripts/skill_updates.py",
             "references/reading-workflow.md", "references/report-format.md"}
+KB_REQUIRED = {"scripts/knowledge_base.py", "references/knowledge-base.md"}
 
 
 class UpdateError(RuntimeError):
@@ -227,7 +228,8 @@ def unpack(package, destination, version, repository):
             raise UpdateError("发行包缺少有效manifest。") from error
         if manifest["version"] != version or repository_name(manifest.get("update_repository")).casefold() != repository.casefold():
             raise UpdateError("包内版本或更新仓库与GitHub发行信息不一致。")
-        if set(files) != set(manifest["files"]) | {MANIFEST} or not REQUIRED.issubset(manifest["files"]):
+        required = REQUIRED | KB_REQUIRED if version_tuple(version) >= (0, 6, 0) else REQUIRED
+        if set(files) != set(manifest["files"]) | {MANIFEST} or not required.issubset(manifest["files"]):
             raise UpdateError("发行包文件清单不完整或包含未登记文件。")
         for name, digest in manifest["files"].items():
             if hashlib.sha256(files[name]).hexdigest() != digest:
@@ -246,10 +248,16 @@ def healthcheck(directory, version):
     environment = os.environ.copy()
     environment.pop("PYTHONPATH", None)
     environment.pop("PYTHONHOME", None)
-    result = subprocess.run([sys.executable, "-B", "-X", "utf8", str(Path(directory) / "scripts/bootstrap.py"), "--version"],
+    entry = [sys.executable, "-B", "-X", "utf8", str(Path(directory) / "scripts/bootstrap.py")]
+    result = subprocess.run([*entry, "--version"],
                             capture_output=True, text=True, encoding="utf-8", timeout=30, env=environment)
     if result.returncode or result.stdout.strip() != "zotero-reading " + version:
         raise UpdateError("新版入口版本检查失败，停止或恢复旧版；未连接Zotero。")
+    if version_tuple(version) >= (0, 6, 0):
+        result = subprocess.run([*entry, "kb", "--help"], capture_output=True, text=True, encoding="utf-8",
+                                timeout=30, env=environment)
+        if result.returncode or "refresh" not in result.stdout:
+            raise UpdateError("新版知识库入口检查失败，停止或恢复旧版；未连接Zotero。")
 
 
 def copy_file(source, destination):

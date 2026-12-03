@@ -1,6 +1,7 @@
 __pycache__/
 .local/
 sessions/
+knowledge-base/
 research/
 build/
 *.egg-info/

@@ -12,7 +12,7 @@ from zotero_notes import Client, ZoteroError, default_data_root, friendly_error
 from reading_sessions import timestamp, write_json
 
 
-VERSION = "0.5.2"
+VERSION = "0.6.0"
 PACKAGES = {"pypdf": "pypdf>=4,<7", "pypdfium2": "pypdfium2>=4,<6", "Pillow": "Pillow>=10,<13"}
 SCRIPTS = Path(__file__).resolve().parent
 
@@ -122,6 +122,9 @@ def main(argv=None):
     if args.command == "skill-update":
         from skill_updates import main as update_main
         return update_main(remaining, data_root=root)
+    if args.command == "kb":
+        from knowledge_base import main as knowledge_base_main
+        return knowledge_base_main(remaining, data_root=root)
     if args.command == "setup":
         options = argparse.ArgumentParser(description="首次初始化或重复检查，不写Zotero")
         options.add_argument("--no-install", action="store_true", help="只复用已有PDF依赖，不联网安装")

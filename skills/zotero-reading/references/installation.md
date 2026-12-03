@@ -2,7 +2,7 @@
 
 ## 发给别人什么
 
-只发送`zotero-reading-0.5.2-skill.zip`。它包含INSTALL.md、Skill说明、程序、PDF工具、Windows入口、通用安装器、按指令更新器和参考说明，无需再发源码包、Python wheel或本项目文件夹。
+发送 `zotero-reading-0.6.0-skill.zip`。它包含 INSTALL.md、Skill 说明、程序、PDF 工具、Windows 入口、通用安装器、按指令更新器和参考说明。
 
 ZIP不含论文、私人会话、Zotero库、授权、Python或第三方依赖。接收方使用自己的本机Zotero文库和Agent；无需提供新的模型API Key。
 
@@ -10,7 +10,7 @@ ZIP不含论文、私人会话、Zotero库、授权、Python或第三方依赖�
 
 把ZIP的实际本机路径交给当前Agent，例如直接说：
 
-> 请读取 D:\Downloads\zotero-reading-0.5.2-skill.zip 中的 zotero-reading/INSTALL.md，按说明为当前Agent安装zotero-reading，并完成初始化检查；有不确定的地方先向我确认。
+> 请读取手头的 `zotero-reading-0.6.0-skill.zip` 中的 `zotero-reading/INSTALL.md`，按说明为当前 agent 安装 zotero-reading，并完成初始化检查。
 
 路径替换为对方电脑的实际位置；若Agent支持本地附件，也可附上ZIP并说“根据附件中的INSTALL.md安装zotero-reading”。Agent负责安全解压、确认自己的原生技能目录、运行安装器和setup。用户无需选择或双击专用脚本。
 
@@ -53,6 +53,10 @@ Agent先运行setup并继续选文，用户不必手写部署命令：
 首次真实保存仍需在Zotero对话框授权；按用户意愿选择“始终允许”可供后续复用。未读材料/尚未核对的草稿不会因为自动模式而跳过检查，失败时保留本地讨论并告知原因，不误报保存成功。
 
 可以说“这篇先不保存，只讨论”“恢复这篇自动保存”“以后都改成手动保存”。单篇选择优先于默认，manual下明确说“保存这一轮”仍可只保存本次。同一文献维护一份专用笔记，覆盖前备份，其他笔记保留。已有旧报告不会因升级被批量改写，后续实际讨论更新时再补新开篇。
+
+## 个人文库知识库
+
+可以向 agent 说「用我的 Zotero 建一个个人知识库」。它会读取自己的 Zotero 题录、分类、标签及已有阅读报告，建立私人的便携索引。没有阅读报告也可以开始找论文。已准备好的知识库目录可传到另一台设备，日常查询仍用自然语言。操作见知识库参考说明。
 
 ## 更新Skill
 

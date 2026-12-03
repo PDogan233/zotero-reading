@@ -8,7 +8,7 @@
 
 ## 安装与运行
 
-推荐独立zotero-reading-0.5.2-skill.zip：把实际文件路径交给本地Agent，说“根据这个ZIP中的zotero-reading/INSTALL.md，为当前Agent安装zotero-reading并完成初始化检查”。Agent解压、确认原生技能目录并安装；支持Windows上的Codex、Claude Code、DeepSeek Harness及已明确技能目录的其他本地Agent。专用.cmd只是可选入口。安装后说“根据zotero-reading帮我看《论文标题》并生成阅读报告”。缺Python、Zotero设置或目录不明时Agent确认所需操作。详见随包INSTALL.md和README.md。
+推荐独立zotero-reading-0.6.0-skill.zip：把实际文件路径交给本地Agent，说“根据这个ZIP中的zotero-reading/INSTALL.md，为当前Agent安装zotero-reading并完成初始化检查”。Agent解压、确认原生技能目录并安装；支持Windows上的Codex、Claude Code、DeepSeek Harness及已明确技能目录的其他本地Agent。专用.cmd只是可选入口。安装后说“根据zotero-reading帮我看《论文标题》并生成阅读报告”。缺Python、Zotero设置或目录不明时Agent确认所需操作。详见随包INSTALL.md和README.md。
 
 在[正式发行版](https://github.com/PDogan233/zotero-reading/releases/latest)下载完整skill.zip。仓库中的skills/zotero-reading是供构建的技能源目录，直接复制该子目录不包含完整运行时；安装使用Release附件。
 
@@ -31,6 +31,10 @@ zotero-reading start ABCDEFGH
 可以说“这篇先不保存，只讨论”“恢复这篇自动保存”或“以后都改为手动保存”。内部对应save-mode auto/manual，可对单篇--session选择；manual下明确保存本次仍可save。未读来源、未核对的草稿、未归纳重要问答会阻止自动保存，失败保留本地内容并说明原因。
 
 新建会话放在数据目录的`sessions/<主文献key>/`。`--data-dir`或环境变量`ZOTERO_READING_HOME`可指定数据目录；paths显示实际位置。pip安装版默认使用系统用户数据目录，源码版默认使用项目目录。
+
+## 可选的个人文库知识库
+
+安装后，可以对 agent 说「用我的 Zotero 建一个个人知识库」或「在我的文库里找几篇用这项方法的论文」。开启 Zotero 本机通信后，agent 可以从当前个人文库创建便携快照。先用题名、摘要、标签和分类，有阅读报告时一并纳入。也可以把自己的知识库目录放在私人同步文件夹，各机按需刷新本机缓存。操作见技能的 `references/knowledge-base.md`。
 
 ## 按指令更新
 

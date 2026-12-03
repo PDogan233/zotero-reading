@@ -22,9 +22,9 @@
    ```
 
    PDF抽取/渲染相关测试需要对应开发依赖；普通测试不操作真实Zotero。需要Skill官方校验时，在开发环境中使用skill-creator的quick_validate.py；它不是接收方运行依赖。当前默认更新仓库为PDogan233/zotero-reading；fork发布时用--repository明确指定自己的公开仓库。
-4. 核对dist/zotero-reading-0.5.2-skill.zip、source.zip（文件名依实际版本），确认版本、文件清单和数据排除。GitHub对新上传的附件计算SHA256 digest，更新器要求此字段；ZIP内另有逐文件manifest。不要上传私人项目文件夹或Python运行环境。
-5. 推送源码和与该提交对应的v0.5.2标签。GitHub的Releases页面创建对应标签的正式发行版，更新说明写清行为变化、是否涉及接收方操作和兼容性。不要勾选预发布；如有多个版本，明确将目标正式版设为Latest。
-6. 上传精确命名的zotero-reading-0.5.2-skill.zip作为Release附件，另可上传source.zip供开发者使用。GitHub自动生成的Source code ZIP不能代替独立Skill ZIP。首次上传、附件完成前可先保存为草稿，附件齐全后再发布。
+4. 核对生成的 skill.zip 和 source.zip，确认版本、文件清单和数据排除。用新装的包执行 `run.ps1 kb --help`，再用合成文库验收无报告建库、离线检索和本机缓存隔离。GitHub 对新附件计算 SHA-256，ZIP 内另有逐文件清单。发行包只包含公开文件。
+5. 推送源码和与该提交对应的版本标签。GitHub 的 Releases 页面创建对应标签的发行版，说明行为变化、接收方操作和兼容性。正式版设为 Latest。
+6. 上传精确命名的 `zotero-reading-<版本>-skill.zip` 作为 Release 附件，同时可上传 source.zip。更新器使用独立 Skill ZIP。先以草稿核对附件名称、内容和摘要，附件齐全后发布。
 7. 发布后先在临时安装目录验收skill-update check/apply，核对从旧版升级、入口版本、备份、自定义数据目录和本地修改阻止行为。实际GitHub下载验收通过后，才告诉接收方已可在线更新。
 
 ## 已安装电脑的操作
