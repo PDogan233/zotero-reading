@@ -28,6 +28,7 @@ REQUIRED = {"SKILL.md", "INSTALL.md", "run.ps1", "install.ps1", "scripts/bootstr
             "scripts/zotero_notes.py", "scripts/reading_sessions.py", "scripts/skill_updates.py",
             "references/reading-workflow.md", "references/report-format.md"}
 KB_REQUIRED = {"scripts/knowledge_base.py", "references/knowledge-base.md"}
+RADAR_REQUIRED = {"scripts/paper_radar.py", "references/paper-radar.md"}
 
 
 class UpdateError(RuntimeError):
@@ -229,6 +230,8 @@ def unpack(package, destination, version, repository):
         if manifest["version"] != version or repository_name(manifest.get("update_repository")).casefold() != repository.casefold():
             raise UpdateError("包内版本或更新仓库与GitHub发行信息不一致。")
         required = REQUIRED | KB_REQUIRED if version_tuple(version) >= (0, 6, 0) else REQUIRED
+        if version_tuple(version) >= (0, 6, 1):
+            required = required | RADAR_REQUIRED
         if set(files) != set(manifest["files"]) | {MANIFEST} or not required.issubset(manifest["files"]):
             raise UpdateError("发行包文件清单不完整或包含未登记文件。")
         for name, digest in manifest["files"].items():

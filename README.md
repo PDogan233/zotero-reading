@@ -8,7 +8,7 @@
 
 ## 安装与运行
 
-推荐独立zotero-reading-0.6.0-skill.zip：把实际文件路径交给本地Agent，说“根据这个ZIP中的zotero-reading/INSTALL.md，为当前Agent安装zotero-reading并完成初始化检查”。Agent解压、确认原生技能目录并安装；支持Windows上的Codex、Claude Code、DeepSeek Harness及已明确技能目录的其他本地Agent。专用.cmd只是可选入口。安装后说“根据zotero-reading帮我看《论文标题》并生成阅读报告”。缺Python、Zotero设置或目录不明时Agent确认所需操作。详见随包INSTALL.md和README.md。
+推荐独立zotero-reading-0.6.1-skill.zip：把实际文件路径交给本地Agent，说“根据这个ZIP中的zotero-reading/INSTALL.md，为当前Agent安装zotero-reading并完成初始化检查”。Agent解压、确认原生技能目录并安装；支持Windows上的Codex、Claude Code、DeepSeek Harness及已明确技能目录的其他本地Agent。专用.cmd只是可选入口。安装后说“根据zotero-reading帮我看《论文标题》并生成阅读报告”。缺Python、Zotero设置或目录不明时Agent确认所需操作。详见随包INSTALL.md和README.md。
 
 在[正式发行版](https://github.com/PDogan233/zotero-reading/releases/latest)下载完整skill.zip。仓库中的skills/zotero-reading是供构建的技能源目录，直接复制该子目录不包含完整运行时；安装使用Release附件。
 
@@ -35,6 +35,10 @@ zotero-reading start ABCDEFGH
 ## 可选的个人文库知识库
 
 安装后，可以对 agent 说「用我的 Zotero 建一个个人知识库」或「在我的文库里找几篇用这项方法的论文」。开启 Zotero 本机通信后，agent 可以从当前个人文库创建便携快照。先用题名、摘要、标签和分类，有阅读报告时一并纳入。也可以把自己的知识库目录放在私人同步文件夹，各机按需刷新本机缓存。操作见技能的 `references/knowledge-base.md`。
+
+## 可选的新文献推荐
+
+对 Agent 说「根据我的 Zotero 知识库，推荐最近尚未收录的优质论文」。结合 Google Scholar、出版方及其他学术源核对证据和影响力，radar inventory/check 从本机个人文库查重与统计期刊，radar record 保存已推荐的私人历史。详情见技能 references/paper-radar.md。不自动导入 Zotero、不写阅读报告、不自行后台定时。
 
 ## 按指令更新
 

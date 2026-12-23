@@ -1,4 +1,4 @@
 interface:
   display_name: "Zotero 论文阅读"
-  short_description: "先给摘要中文译文，再简明衔接前人工作与本文贡献，正文展开证据并随重要讨论更新Zotero笔记"
+  short_description: "阅读论文、检索私人知识库，或筛选尚未收录的优质新文献并核对证据"
   default_prompt: "根据 $zotero-reading 帮我阅读指定论文并生成中文阅读报告；首次使用时完成所需初始化。"

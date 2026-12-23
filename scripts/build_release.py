@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION = re.search(r'^version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M)[1]
 UPDATE_REPOSITORY = "PDogan233/zotero-reading"
 SKILL_SCRIPTS = ("zotero_notes.py", "reading_sessions.py", "bootstrap.py", "paper_materials.py",
-                 "skill_updates.py", "knowledge_base.py")
+                 "skill_updates.py", "knowledge_base.py", "paper_radar.py")
 
 
 def build(output, repository=UPDATE_REPOSITORY):
